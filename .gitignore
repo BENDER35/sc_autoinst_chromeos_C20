@@ -1,0 +1,5 @@
+install_*.log
+install_report.txt
+*.zip
+.DS_Store
+Thumbs.db

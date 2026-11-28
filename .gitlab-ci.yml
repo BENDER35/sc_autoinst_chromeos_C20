@@ -1,0 +1,16 @@
+stages:
+  - mirror
+
+mirror_to_github:
+  stage: mirror
+  image: alpine/git:latest
+  rules:
+    - if: $CI_PIPELINE_SOURCE == "push"
+  script:
+    - test -n "$GITHUB_REPO_URL" || (echo "Missing GITHUB_REPO_URL" && exit 1)
+    - test -n "$GITHUB_MIRROR_TOKEN" || (echo "Missing GITHUB_MIRROR_TOKEN" && exit 1)
+    - git config --global --add safe.directory "$CI_PROJECT_DIR"
+    - git fetch --prune --tags origin
+    - auth_url="${GITHUB_REPO_URL/https:\/\//https://x-access-token:${GITHUB_MIRROR_TOKEN}@}"
+    - git remote add github "$auth_url" || git remote set-url github "$auth_url"
+    - git push --prune github +refs/remotes/origin/*:refs/heads/* +refs/tags/*:refs/tags/*

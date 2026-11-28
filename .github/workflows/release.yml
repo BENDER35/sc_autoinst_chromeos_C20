@@ -1,0 +1,24 @@
+name: Release ZIP
+
+on:
+  push:
+    tags: ["v*"]
+  workflow_dispatch:
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build ZIP
+        run: |
+          set -euo pipefail
+          name="sc_autoinst_chromeos_C20"
+          zip -r "${name}.zip" . -x '.git/*' '.github/*' '*.log' 'install_report.txt'
+      - name: Create GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          files: sc_autoinst_chromeos_C20.zip
+          generate_release_notes: true
