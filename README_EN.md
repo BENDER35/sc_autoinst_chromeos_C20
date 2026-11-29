@@ -1,0 +1,56 @@
+# ChromeOS Auto Installer / Autoinstalador para ChromeOS
+
+[Español](README.md) · [English](README_EN.md) · [Bable/Asturianu](README_AST.md) · [Guía ES](GUIA_DIDACTICA.md) · [Guía EN](GUIA_DIDACTICA_EN.md) · [Guía AST](GUIA_DIDACTICA_AST.md)
+
+> Documentation available in Spanish, English and Asturian (bable).
+
+## Description
+
+Script para autoinstalar aplicaciones en ChromeOS (Crostini/Linux) a partir de un inventario de aplicaciones, con detección de disco, verificación de espacio, alternativas cuando una app no está disponible en ChromeOS, e informes de instalación.
+
+## Main files
+
+- `install_apps_chromeos.sh`
+- `scripts/mirror_sync.sh`
+- `scripts/setup_mirrors.sh`
+
+
+## Requirements
+
+- Git and a Bash terminal (Linux, macOS or WSL).
+- Python 3 or PowerShell depending on the script.
+- Execute permission: `chmod +x *.sh`.
+
+## Installation
+
+```bash
+git clone https://github.com/BENDER35/sc_autoinst_chromeos_C20.git
+cd sc_autoinst_chromeos_C20
+chmod +x *.sh scripts/*.sh 2>/dev/null || true
+```
+
+## Usage
+
+```bash
+git clone <REPO_URL>
+cd sc_autoinst_chromeos_C20
+chmod +x install_apps_chromeos.sh
+./install_apps_chromeos.sh --dry-run
+./install_apps_chromeos.sh --category base
+./install_apps_chromeos.sh --yes --category all
+```
+
+Run `--help` to see the actual options.
+
+## Automatic mirror
+
+Bidirectional synchronization GitHub ↔ GitLab using GitHub Actions and GitLab CI. Tokens are stored as secrets (`GITLAB_TOKEN` on GitHub, `GH_TOKEN` on GitLab).
+
+- GitHub: `BENDER35/sc_autoinst_chromeos_C20`
+- GitLab: `BENDER_5000/sc_autoinst_chromeos_C20`
+
+To force a manual sync, run `scripts/mirror-to-gitlab.sh` or `scripts/mirror-to-github.sh`.
+
+## License
+
+See the `LICENSE` file in the repository.
