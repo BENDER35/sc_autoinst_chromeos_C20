@@ -64,3 +64,9 @@ chmod +x install_apps_chromeos.sh
 - **dry-run**: simulation that changes nothing.
 
 For more context: Script para autoinstalar aplicaciones en ChromeOS (Crostini/Linux) a partir de un inventario de aplicaciones, con detección de disco, verificación de espacio, alternativas cuando una app no está disponible en ChromeOS, e informes de instalación..
+
+## Appendix: Windows
+
+1. Install WSL2 with `wsl --install` and work from the Ubuntu distribution.
+2. To sync mirrors from PowerShell, set `GITLAB_TOKEN` or `GH_TOKEN` and run the corresponding `.ps1` in `scripts/`.
+3. Verify with `git status` and `git ls-remote` on both platforms.

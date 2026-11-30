@@ -140,3 +140,9 @@ install_with_alternative "App" categoria apt paquete flatpak app.id "Nota"
 3. Amiesta una app Flatpak a `utility`.
 4. Vuelvi executar `--dry-run` y comprueba qu'apaez.
 5. Xenera un ZIP de release.
+
+## Apéndiz: Windows
+
+1. Instala WSL2 con `wsl --install` y trabaya dende la distro Ubuntu.
+2. Pa sincronizar espeyos dende PowerShell, define `GITLAB_TOKEN` o `GH_TOKEN` y executa’l `.ps1` correspondiente en `scripts/`.
+3. Comprueba’l resultáu con `git status` y `git ls-remote` en dambes plataformes.
