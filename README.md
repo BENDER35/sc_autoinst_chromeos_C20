@@ -1,4 +1,9 @@
-# ChromeOS Auto Installer / Autoinstalador para ChromeOS
+# Mirror Status
+- GitHub: https://github.com/BENDER35/sc_autoinst_chromeos_C20
+- GitLab: https://gitlab.com/BENDER_5000/sc_autoinst_chromeos_C20
+
+This project is mirrored between GitHub and GitLab for backup and accessibility.
+
 
 Script para autoinstalar aplicaciones en **ChromeOS (Crostini/Linux)** a partir de un inventario de aplicaciones, con detección de disco, verificación de espacio, alternativas cuando una app no está disponible en ChromeOS, e informes de instalación.
 
